@@ -26,4 +26,4 @@ Exit 0 DIGITAL_PASS; exit 1 FAIL, REVIEW or ERROR. No automatic repair or physic
 Use synthetic/minimal reproducible examples. Do not submit customer artwork or confidential files. [Pilot feedback](https://github.com/mustafa-odhallah/destrax-dxf-preflight/issues/1). External adoption not yet established.
 MIT license. Project contact: hello@destraxis.com. Brand domain: destraxis.com.
 
-Local Windows verification: 42 automated unit tests and desktop smoke test passed. See Actions for current cloud test status.
+Local Windows verification: 62 automated unit tests (including 20 v0.2 cases rerun against v0.3) and desktop smoke test passed. See Actions for current cloud test status.
