@@ -1,21 +1,29 @@
-# DESTRAX DXF Preflight — 0.2.0
-A read-only, local-first DXF audit for laser fabrication. A digital pass does NOT authorize cutting.
+# DESTRAX DXF Preflight — 0.3.0
+Read-only, local-first DXF auditing for laser fabrication. DIGITAL_PASS never authorizes cutting.
+
 ## Quick start
-Python 3.11+ (tested 3.14 on Windows). Create a virtual environment, install requirements, run:
+Python 3.11+; use a virtual environment.
 ```sh
 python -m pip install -r requirements.txt
 python make_demo.py
-python preflight_v02.py demo.dxf --width 100 --height 100 --gap 1 --web 1
+python preflight_v03.py demo.dxf --width 100 --height 100 --gap 1 --web 1
+python desktop.py
 python -m unittest -v
 ```
-Use --outer, --holes, --engrave to select three separate layers; --x and --y set sheet origin. mm only. JSON includes SHA256, handles, counts and findings. Exit 0 = DIGITAL_PASS; 1 = FAIL, REVIEW or ERROR.
-## Scope
-Closed straight LWPOLYLINE contours, hole containment and minimum web, part and hole spacing, engraving containment, overlapping engraving segments, invalid geometry, and bounds. LINE engravings supported. CIRCLE, ARC and bulges are approximated and always flagged REVIEW (or FAIL if other findings). INSERT, spline, ellipse, legacy POLYLINE, connected LINE/ARC cut chains, paper-space entities and unclassified layers are rejected; not silently accepted. No repair, kerf calculation, controller compatibility guarantee or production certification. No telemetry or network calls in the validator.
-## Contributing
-Use synthetic/minimal reproducible examples only. Do not upload client designs. Report false passes and false positives with units, parameters and expected outcome. Run tests before changes.
-## Release status
-Initial public release candidate. MIT licensed. Tested locally on Windows with 30 passing regression tests; external adoption is not yet verified.
+The desktop UI uses Tkinter (install the OS Tk package if absent). Open a DXF, set layer names and sheet dimensions, click Check, select a finding to highlight its entity, and optionally save a new JSON report. The preview is approximate and may omit entities; it is not a CAD viewer or machine controller.
 
-## DESTRAX
-Project contact: hello@destraxis.com. Brand domain: destraxis.com.
-The public repository is the source of truth for code and issues.
+## Scope
+Closed straight LWPOLYLINE contours; holes, web and spacing; engraving containment and overlap; units, bounds, hidden/frozen layers, invisible entities and nonzero thickness. LINE engravings supported. Curves are always REVIEW (or FAIL when other findings exist). INSERT, spline, ellipse, legacy POLYLINE, connected LINE/ARC cut chains, paperspace and unknown layers are explicitly rejected. Input is audited from a temporary byte snapshot; SHA256 and parameter values are recorded. The source is not edited.
+Exit 0 DIGITAL_PASS; exit 1 FAIL, REVIEW or ERROR. No automatic repair or physical certification.
+
+## Changes in 0.3
+- Added hidden/frozen and invisible entity checks and nonzero thickness check.
+- Snapshot hashing and audit parameters in JSON.
+- Added desktop UI and approximate highlighted preview.
+- Added regression cases and desktop smoke test.
+
+## Contributing
+Use synthetic/minimal reproducible examples. Do not submit customer artwork or confidential files. [Pilot feedback](https://github.com/mustafa-odhallah/destrax-dxf-preflight/issues/1). External adoption not yet established.
+MIT license. Project contact: hello@destraxis.com. Brand domain: destraxis.com.
+
+Local Windows verification: 42 automated unit tests and desktop smoke test passed. See Actions for current cloud test status.
